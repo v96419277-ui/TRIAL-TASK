@@ -1,0 +1,1218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlaceTrack — Your Career Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080B14;
+  --bg2:#0D1121;
+  --bg3:#111827;
+  --bg4:#1a2035;
+  --bg5:#1e2640;
+  --border:#ffffff12;
+  --border2:#ffffff20;
+  --border3:#ffffff30;
+  --text:#f0f4ff;
+  --text2:#9ba8c4;
+  --text3:#5c6b8a;
+  --purple:#7c6af7;
+  --purple2:#9d8ff9;
+  --purple3:#5548d4;
+  --purple-glow:rgba(124,106,247,0.15);
+  --purple-glow2:rgba(124,106,247,0.3);
+  --teal:#00d4aa;
+  --teal-glow:rgba(0,212,170,0.12);
+  --amber:#f5a623;
+  --amber-glow:rgba(245,166,35,0.12);
+  --coral:#ff6b6b;
+  --coral-glow:rgba(255,107,107,0.12);
+  --green:#5cb85c;
+  --green-glow:rgba(92,184,92,0.12);
+  --blue:#4a9eff;
+  --blue-glow:rgba(74,158,255,0.12);
+  --pink:#e879f9;
+  --pink-glow:rgba(232,121,249,0.12);
+  --card-bg:rgba(13,17,33,0.85);
+  --radius:12px;
+  --radius2:16px;
+  --radius3:20px;
+}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes slide-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orb-move{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-20px)}66%{transform:translate(-20px,15px)}}
+@keyframes badge-pop{0%{transform:scale(0.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes twinkle{0%,100%{opacity:0.08}50%{opacity:0.5}}
+@keyframes loader-prog{from{width:0}to{width:100%}}
+@keyframes shimmer{0%{background-position:-400% center}100%{background-position:400% center}}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border3);border-radius:10px}
+
+/* LOGO IMAGE — strips white bg via mix-blend-mode */
+.logo-img{
+  height:36px;
+  display:block;
+  mix-blend-mode:screen;
+  filter:brightness(1.15) saturate(1.2);
+}
+.logo-img-lg{
+  height:52px;
+  display:block;
+  mix-blend-mode:screen;
+  filter:brightness(1.15) saturate(1.2);
+}
+.logo-img-login{
+  height:64px;
+  display:block;
+  mix-blend-mode:screen;
+  filter:brightness(1.15) saturate(1.2);
+}
+
+/* ===== LOADER ===== */
+.loader{
+  position:fixed;inset:0;background:var(--bg);z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  transition:opacity 0.5s;
+}
+.loader-bar{width:220px;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--purple3),var(--teal));border-radius:2px;animation:loader-prog 1.5s ease forwards}
+.loader-text{font-size:14px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
+
+/* STARS */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+
+/* ===== LOGIN ===== */
+#loginPage{
+  position:fixed;inset:0;z-index:999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.login-orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.login-orb1{width:600px;height:600px;background:rgba(124,106,247,0.14);top:-150px;left:-150px;animation:orb-move 14s ease-in-out infinite}
+.login-orb2{width:500px;height:500px;background:rgba(0,212,170,0.08);bottom:-120px;right:-120px;animation:orb-move 18s ease-in-out infinite reverse}
+.login-orb3{width:350px;height:350px;background:rgba(232,121,249,0.06);top:40%;right:15%;animation:orb-move 11s ease-in-out infinite 2s}
+.login-card{
+  background:rgba(18, 24, 44, 0.92);
+  border:1px solid var(--border2);
+  border-radius:28px;
+  padding:3rem 2.5rem 2.5rem;
+  width:460px;max-width:96vw;
+  backdrop-filter:blur(24px);
+  position:relative;z-index:1;
+  animation:slide-up 0.5s ease;
+  box-shadow:0 0 80px rgba(124,106,247,0.1),0 40px 80px rgba(0,0,0,0.6);
+}
+.login-card::before{
+  content:'';position:absolute;inset:0;border-radius:28px;
+  background:linear-gradient(135deg,rgba(124,106,247,0.05),transparent 55%);
+  pointer-events:none;
+}
+.login-logo-wrap{display:flex;justify-content:center;margin-bottom:1.4rem}
+.login-tagline{text-align:center;color:var(--text2);font-size:14px;margin-bottom:2rem}
+.login-tagline span{
+  background:linear-gradient(90deg,var(--purple2),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;
+}
+.login-tabs{display:flex;background:var(--bg3);border-radius:10px;padding:4px;margin-bottom:1.6rem;gap:4px}
+.login-tab{flex:1;padding:9px;border:none;background:transparent;color:var(--text2);font-size:14px;font-weight:500;border-radius:8px;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+.login-tab.active{background:var(--purple);color:#fff;box-shadow:0 0 18px var(--purple-glow2)}
+.login-field{margin-bottom:1rem}
+.login-field label{display:block;font-size:11px;color:var(--text3);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em}
+.login-field input{
+  width:100%;padding:12px 16px;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:10px;color:var(--text);font-size:14px;
+  outline:none;transition:all 0.2s;font-family:'Inter',sans-serif;
+}
+.login-field input:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-glow)}
+.login-field input::placeholder{color:var(--text3)}
+.login-hint{font-size:11px;color:var(--text3);margin-top:10px;text-align:center;padding:8px 12px;background:rgba(124,106,247,0.06);border-radius:8px;border:1px solid var(--border)}
+.login-btn{
+  width:100%;padding:14px;margin-top:1rem;
+  background:rgba(37, 50, 91, 0.92);
+  border:none;border-radius:10px;color:#fff;
+  font-size:15px;font-weight:700;cursor:pointer;
+  transition:all 0.2s;font-family:'Inter',sans-serif;
+  box-shadow:0 0 28px var(--purple-glow2);
+  position:relative;overflow:hidden;
+  letter-spacing:0.02em;
+}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 6px 36px var(--purple-glow2)}
+.login-divider{text-align:center;color:var(--text3);font-size:12px;margin:1.2rem 0;position:relative}
+.login-divider::before,.login-divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:var(--border)}
+.login-divider::before{left:0}.login-divider::after{right:0}
+.login-social{display:flex;gap:8px}
+.login-social-btn{
+  flex:1;padding:11px;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:10px;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;
+  transition:all 0.2s;font-family:'Inter',sans-serif;
+}
+.login-social-btn:hover{border-color:var(--purple);color:var(--text);background:var(--bg4)}
+.login-error{
+  background:rgba(104, 42, 42, 0.1);border:1px solid rgba(255,107,107,0.3);
+  border-radius:8px;padding:10px 14px;font-size:13px;color:var(--coral);margin-bottom:1rem;display:none
+}
+.login-foot{text-align:center;margin-top:1.4rem;font-size:13px;color:var(--text3)}
+.login-foot a{color:var(--purple2);cursor:pointer}
+
+/* ===== APP ===== */
+#app{display:none;height:100vh;flex-direction:column}
+#app.visible{display:flex}
+
+/* NAVBAR */
+.navbar{
+  height:64px;background:rgba(8,11,20,0.97);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 1.5rem;gap:8px;
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(24px);flex-shrink:0;
+}
+.nav-brand{display:flex;align-items:center;margin-right:1.2rem;text-decoration:none;cursor:default}
+.nav-links{display:flex;gap:2px;flex:1}
+.nav-link{
+  padding:7px 13px;border-radius:9px;
+  font-size:13px;font-weight:500;cursor:pointer;
+  border:none;background:transparent;color:var(--text2);
+  transition:all 0.2s;white-space:nowrap;
+  display:flex;align-items:center;gap:5px;font-family:'Inter',sans-serif;
+}
+.nav-link:hover{color:var(--text);background:var(--bg3)}
+.nav-link.active{color:var(--purple2);background:var(--purple-glow)}
+.nav-icon{width:15px;height:15px;opacity:0.6;fill:none;stroke:currentColor;stroke-width:2;flex-shrink:0}
+.nav-link.active .nav-icon{opacity:1}
+.msg-count{background:var(--coral);color:#fff;font-size:10px;padding:1px 6px;border-radius:20px;font-weight:700;line-height:1.4}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-icon-btn{
+  width:36px;height:36px;border-radius:9px;
+  background:transparent;border:1px solid var(--border);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--text2);font-size:15px;transition:all 0.2s;position:relative;
+  font-family:'Inter',sans-serif;
+}
+.nav-icon-btn:hover{border-color:var(--border2);color:var(--text);background:var(--bg3)}
+.notif-badge{
+  position:absolute;top:-4px;right:-4px;
+  width:17px;height:17px;border-radius:50%;
+  background:var(--coral);color:#fff;font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--bg);animation:badge-pop 0.3s ease;
+}
+.nav-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple3),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;cursor:pointer;
+  box-shadow:0 0 16px var(--purple-glow2);
+  border:2px solid rgba(124,106,247,0.4);letter-spacing:0.02em;
+}
+.nav-user-name{font-size:13px;font-weight:600;line-height:1.2}
+.nav-user-role{font-size:11px;color:var(--text3);line-height:1.2}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;overflow-x:hidden}
+.page{display:none;padding:2rem;max-width:1300px;margin:0 auto;animation:fadeIn 0.3s ease}
+.page.active{display:block}
+
+/* COMMON */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.section-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--text)}
+.see-all-btn{font-size:13px;color:var(--purple2);cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif;padding:6px 12px;border-radius:8px;transition:all 0.2s}
+.see-all-btn:hover{background:var(--purple-glow)}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius2);backdrop-filter:blur(10px);transition:border-color 0.2s}
+.card:hover{border-color:var(--border2)}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--purple3),var(--purple));
+  border:none;color:#fff;padding:10px 20px;border-radius:10px;
+  font-size:14px;font-weight:600;cursor:pointer;
+  transition:all 0.2s;font-family:'Inter',sans-serif;
+  box-shadow:0 0 20px var(--purple-glow2);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 28px var(--purple-glow2)}
+.btn-outline{
+  background:transparent;border:1px solid var(--border2);color:var(--text2);
+  padding:9px 18px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all 0.2s;font-family:'Inter',sans-serif;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-outline:hover{border-color:var(--purple);color:var(--purple2);background:var(--purple-glow)}
+.btn-sm{padding:7px 14px !important;font-size:12px !important;border-radius:8px !important}
+
+.badge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:600;white-space:nowrap;display:inline-block}
+.badge-open{background:var(--green-glow);color:var(--green);border:1px solid rgba(92,184,92,0.25)}
+.badge-applied{background:var(--blue-glow);color:var(--blue);border:1px solid rgba(74,158,255,0.25)}
+.badge-hired{background:var(--teal-glow);color:var(--teal);border:1px solid rgba(0,212,170,0.25)}
+.badge-intouch{background:var(--amber-glow);color:var(--amber);border:1px solid rgba(245,166,35,0.25)}
+.badge-new{background:var(--pink-glow);color:var(--pink);border:1px solid rgba(232,121,249,0.25)}
+.badge-internship{background:var(--purple-glow);color:var(--purple2);border:1px solid rgba(124,106,247,0.25)}
+.badge-job{background:var(--coral-glow);color:var(--coral);border:1px solid rgba(255,107,107,0.25)}
+.badge-remote{background:var(--teal-glow);color:var(--teal);border:1px solid rgba(0,212,170,0.2)}
+
+.tag{background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text2);font-size:11px;padding:3px 9px;border-radius:20px;display:inline-block}
+
+.apply-btn{padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all 0.2s;font-family:'Inter',sans-serif;white-space:nowrap}
+.apply-open{background:linear-gradient(135deg,var(--purple3),var(--purple));color:#fff;box-shadow:0 0 14px var(--purple-glow)}
+.apply-open:hover{transform:translateY(-1px);box-shadow:0 4px 20px var(--purple-glow2)}
+.apply-applied{background:var(--blue-glow);color:var(--blue);border:1px solid rgba(74,158,255,0.25);cursor:default}
+.apply-hired{background:var(--teal-glow);color:var(--teal);border:1px solid rgba(0,212,170,0.25);cursor:default}
+.apply-intouch{background:var(--amber-glow);color:var(--amber);border:1px solid rgba(245,166,35,0.25);cursor:default}
+
+/* HERO */
+.hero-section{
+  background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius3);
+  padding:2.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden;
+}
+.hero-section::before{content:'';position:absolute;top:-80px;right:-80px;width:450px;height:450px;border-radius:50%;background:radial-gradient(circle,rgba(124,106,247,0.1),transparent 70%);pointer-events:none}
+.hero-section::after{content:'';position:absolute;bottom:-100px;left:25%;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,170,0.05),transparent 70%);pointer-events:none}
+.hero-greeting{font-size:28px;font-weight:800;font-family:'Space Grotesk',sans-serif;margin-bottom:6px}
+.hero-greeting span{background:linear-gradient(90deg,var(--purple2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{color:var(--text2);font-size:14px;margin-bottom:1.5rem}
+.hero-body{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2rem;flex-shrink:0}
+.hero-stat-num{font-size:34px;font-weight:800;font-family:'Space Grotesk',sans-serif;background:linear-gradient(135deg,var(--purple2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.hero-stat-label{font-size:11px;color:var(--text3);margin-top:4px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em}
+
+/* METRICS */
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1.5rem}
+.metric-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius2);padding:1.2rem;position:relative;overflow:hidden;transition:all 0.25s}
+.metric-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--radius2) var(--radius2) 0 0}
+.metric-card.purple::before{background:linear-gradient(90deg,var(--purple3),var(--purple))}
+.metric-card.teal::before{background:linear-gradient(90deg,var(--teal),#00a88a)}
+.metric-card.amber::before{background:linear-gradient(90deg,var(--amber),#d4891e)}
+.metric-card.green::before{background:linear-gradient(90deg,var(--green),#4a9a4a)}
+.metric-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.metric-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.metric-icon svg{width:20px;height:20px}
+.metric-num{font-size:32px;font-weight:800;font-family:'Space Grotesk',sans-serif;line-height:1;margin-bottom:4px}
+.metric-label{font-size:12px;color:var(--text2);font-weight:500}
+.metric-trend{font-size:11px;margin-top:6px;display:flex;align-items:center;gap:3px}
+.trend-up{color:var(--teal)}.trend-down{color:var(--coral)}
+
+/* DASHBOARD GRID */
+.dashboard-grid{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.timeline-card{padding:1.5rem}
+.tl-item{display:flex;gap:14px;position:relative;padding-bottom:18px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot-wrap{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.tl-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;position:relative;z-index:1}
+.tl-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:inherit;opacity:0.25}
+.tl-line{flex:1;width:1px;background:var(--border);margin-top:4px;min-height:16px}
+.tl-item:last-child .tl-line{display:none}
+.tl-content{flex:1;padding-top:1px}
+.tl-title{font-size:14px;font-weight:500}
+.tl-meta{font-size:12px;color:var(--text3);margin-top:3px}
+.tl-badge-wrap{margin-top:5px}
+
+/* DONUT */
+.chart-card{padding:1.5rem}
+.donut-wrap{position:relative;margin:0 auto 1.2rem;width:160px;height:160px}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-num{font-size:28px;font-weight:800;font-family:'Space Grotesk',sans-serif;background:linear-gradient(135deg,var(--purple2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.donut-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.legend-row{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend-val{margin-left:auto;font-weight:700;font-size:13px}
+
+/* OPPORTUNITY CARDS */
+.opps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.opp-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius2);padding:1.3rem;
+  cursor:pointer;transition:all 0.22s;
+  position:relative;overflow:hidden;
+}
+.opp-card::after{content:'';position:absolute;inset:0;border-radius:var(--radius2);background:linear-gradient(135deg,rgba(124,106,247,0.03),transparent);pointer-events:none}
+.opp-card:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 10px 36px rgba(124,106,247,0.12)}
+.opp-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:8px}
+.company-logo{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0;border:1px solid var(--border)}
+.opp-badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.opp-role{font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.opp-company-loc{font-size:13px;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.opp-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.opp-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.opp-stipend{font-size:15px;font-weight:700;color:var(--teal)}
+.opp-meta{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* FILTERS */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.2rem}
+.filter-chip{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+.filter-chip:hover{border-color:var(--border2);color:var(--text)}
+.filter-chip.active{background:var(--purple-glow);color:var(--purple2);border-color:rgba(124,106,247,0.4)}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:1.2rem}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none}
+.search-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.search-input{width:100%;padding:11px 16px 11px 42px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:14px;outline:none;transition:all 0.2s;font-family:'Inter',sans-serif}
+.search-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-glow)}
+.search-input::placeholder{color:var(--text3)}
+
+/* APPLICATIONS LIST */
+.app-row{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius2);padding:1.1rem 1.3rem;margin-bottom:10px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:14px}
+.app-row:hover{border-color:var(--purple);transform:translateX(4px)}
+.app-row-info{flex:1;min-width:0}
+.app-row-role{font-size:15px;font-weight:600}
+.app-row-company{font-size:13px;color:var(--text2);margin-top:2px}
+.app-row-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.app-row-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+
+/* COMPANIES */
+.companies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.company-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius2);padding:1.3rem;cursor:pointer;transition:all 0.22s}
+.company-card:hover{border-color:var(--purple);transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,106,247,0.1)}
+.company-card-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.company-logo-lg{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;border:1px solid var(--border)}
+.company-name{font-size:16px;font-weight:700}
+.company-domain{font-size:12px;color:var(--text3);margin-top:2px}
+.company-stats-row{display:flex;gap:20px;margin-bottom:14px}
+.cstat-num{font-size:20px;font-weight:800;font-family:'Space Grotesk',sans-serif}
+.cstat-label{font-size:11px;color:var(--text3);margin-top:1px}
+.company-tags-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.company-footer{display:flex;align-items:center;justify-content:space-between}
+.rating{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--amber)}
+
+/* CHAT */
+.chat-layout{display:grid;grid-template-columns:300px 1fr;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden;height:calc(100vh - 200px);min-height:520px}
+.chat-sidebar{border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.chat-sidebar-head{padding:1.1rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.chat-sidebar-title{font-size:15px;font-weight:600}
+.chat-list{flex:1;overflow-y:auto}
+.chat-item{padding:12px 1.2rem;cursor:pointer;border-bottom:1px solid var(--border);transition:background 0.15s;display:flex;gap:10px;align-items:flex-start}
+.chat-item:hover,.chat-item.active{background:rgba(124,106,247,0.08)}
+.chat-item.active{border-left:2px solid var(--purple)}
+.chat-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;border:1px solid var(--border)}
+.chat-item-info{flex:1;min-width:0}
+.chat-item-name{font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.chat-item-preview{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.chat-item-time{font-size:11px;color:var(--text3);flex-shrink:0}
+.chat-unread{width:8px;height:8px;border-radius:50%;background:var(--purple);flex-shrink:0;margin-top:5px}
+.chat-main-area{display:flex;flex-direction:column;overflow:hidden}
+.chat-head{padding:1rem 1.3rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.chat-head-info{flex:1}
+.chat-head-name{font-size:15px;font-weight:600}
+.chat-head-status{font-size:12px;color:var(--teal);display:flex;align-items:center;gap:5px;margin-top:2px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.chat-messages{flex:1;overflow-y:auto;padding:1.2rem;display:flex;flex-direction:column;gap:12px}
+.msg-wrap{display:flex;flex-direction:column}
+.msg-wrap.from-user{align-items:flex-end}
+.msg-sender{font-size:11px;color:var(--text3);margin-bottom:4px}
+.msg-bubble{max-width:72%;padding:11px 15px;border-radius:14px;font-size:14px;line-height:1.6}
+.msg-from-company .msg-bubble{background:var(--bg4);color:var(--text);border-bottom-left-radius:4px;border:1px solid var(--border)}
+.msg-from-user .msg-bubble{background:linear-gradient(135deg,var(--purple3),var(--purple));color:#fff;border-bottom-right-radius:4px}
+.msg-time{font-size:11px;color:var(--text3);margin-top:4px}
+.chat-input-area{padding:1rem 1.2rem;border-top:1px solid var(--border);display:flex;gap:10px;align-items:flex-end;flex-shrink:0}
+.chat-textarea{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:11px 14px;color:var(--text);font-size:14px;resize:none;outline:none;transition:border-color 0.2s;min-height:44px;max-height:120px;font-family:'Inter',sans-serif}
+.chat-textarea:focus{border-color:var(--purple)}
+.chat-send-btn{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--purple3),var(--purple));border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;box-shadow:0 0 16px var(--purple-glow);flex-shrink:0}
+.chat-send-btn:hover{transform:scale(1.08)}
+.chat-send-btn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2}
+
+/* PROFILE */
+.profile-banner{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius3);padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.profile-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:110px;background:linear-gradient(135deg,rgba(124,106,247,0.1),rgba(0,212,170,0.05));pointer-events:none}
+.profile-body{display:flex;align-items:flex-start;gap:1.5rem;position:relative;z-index:1;margin-top:0.5rem}
+.profile-av{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--purple3),var(--pink));display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex-shrink:0;box-shadow:0 0 30px var(--purple-glow2);border:3px solid rgba(124,106,247,0.4)}
+.profile-info{flex:1}
+.profile-name{font-size:24px;font-weight:800;font-family:'Space Grotesk',sans-serif;margin-bottom:4px}
+.profile-sub{color:var(--text2);font-size:14px;margin-bottom:12px}
+.skills-row{display:flex;gap:6px;flex-wrap:wrap}
+.skill-chip{background:var(--purple-glow);color:var(--purple2);border:1px solid rgba(124,106,247,0.25);font-size:12px;padding:5px 12px;border-radius:20px;font-weight:500}
+.profile-score{text-align:right;flex-shrink:0}
+.score-ring{width:90px;height:90px;margin:0 auto 8px}
+.score-label{font-size:12px;color:var(--text3);text-align:center}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.progress-item{margin-bottom:1rem}
+.progress-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.progress-track{height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.progress-bar{height:100%;border-radius:3px}
+.achiev-row{display:flex;gap:12px;flex-wrap:wrap}
+.achiev-chip{border-radius:12px;padding:12px 16px;text-align:center;min-width:120px;flex:1;border:1px solid transparent}
+.achiev-icon{font-size:22px;margin-bottom:5px}
+.achiev-title{font-size:12px;font-weight:700;margin-bottom:2px}
+.achiev-sub{font-size:11px;opacity:0.7}
+
+/* NOTIFICATIONS */
+.notif-row{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius2);padding:1rem 1.3rem;margin-bottom:10px;display:flex;align-items:flex-start;gap:12px;transition:all 0.2s}
+.notif-row.unread{border-left:3px solid var(--purple);background:rgba(124,106,247,0.04)}
+.notif-row:hover{border-color:var(--border2)}
+.notif-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.notif-content{flex:1}
+.notif-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.notif-sub{font-size:13px;color:var(--text2)}
+.notif-time{font-size:11px;color:var(--text3);margin-top:5px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s;backdrop-filter:blur(5px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius3);padding:2rem;width:520px;max-width:95vw;max-height:88vh;overflow-y:auto;animation:slide-up 0.25s ease;box-shadow:0 0 60px rgba(124,106,247,0.15),0 20px 60px rgba(0,0,0,0.6)}
+.modal-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem}
+.modal-close{width:32px;height:32px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-family:'Inter',sans-serif}
+.modal-close:hover{color:var(--text);background:var(--bg4)}
+.modal-section{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:1.5rem}
+.page-title{font-size:24px;font-weight:800;font-family:'Space Grotesk',sans-serif;margin-bottom:4px}
+.page-sub{color:var(--text2);font-size:14px}
+
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--text3)}
+.empty-icon{width:60px;height:60px;margin:0 auto 1rem;opacity:0.2}
+.empty-text{font-size:15px}
+
+@media(max-width:900px){.metrics-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.chat-sidebar{display:none}.chat-layout{grid-template-columns:1fr}}
+@media(max-width:700px){.hero-body{flex-direction:column}.nav-links{display:none}.page{padding:1rem}.metrics-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<a href="https://digitalheroesco.com" target="_blank">
+  <button>Built for Digital Heroes</button>
+</a>
+<!-- LOADER -->
+<div class="loader" id="loader">
+  
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Loading your career universe</div>
+</div>
+
+<!-- STARS -->
+<div class="stars" id="starsCanvas"></div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-orb login-orb1"></div>
+  <div class="login-orb login-orb2"></div>
+  <div class="login-orb login-orb3"></div>
+  <div class="login-card" style="transform:translateY(-60px);">
+    <div class="login-logo-wrap ">
+    
+      
+      <img class="logo-img-login" src="photo.png"; alt="PlaceTrack" style= "width: 350px; height:auto; display: block; margin:120 auto 20px ; transform: translateY(95px);">
+    </div>
+    <p class="login-tagline" >Your <span>career universe</span> starts here</p>
+    <div class="login-tabs">
+     
+    </div>
+    <div id="loginError" class="login-error">Invalid credentials. Use demo@placetrack.in / demo123</div>
+    <div id="loginForm">
+      <div class="login-field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@college.edu" value="demo@placetrack.in"></div>
+      <div class="login-field"><label>Password</label><input type="password" id="loginPass" placeholder="Password" value="demo123" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="login-hint">Demo: demo@placetrack.in &nbsp;/&nbsp; demo123</div>
+      <button class="login-btn" onclick="doLogin()">Sign In</button>
+    </div>
+    <div id="signupForm" style="display:none">
+      <div class="login-field"><label>Full Name</label><input type="text" placeholder="Vaishnavi" id="signupName"></div>
+      <div class="login-field"><label>Email</label><input type="email" placeholder="you@srmist.edu.in"></div>
+      <div class="login-field"><label>College</label><input type="text" placeholder="SRM Institute of Science and Technology, KTR" value="SRM Institute of Science and Technology, KTR"></div>
+      <div class="login-field"><label>Password</label><input type="password" placeholder="Create a strong password"></div>
+      <button class="login-btn" onclick="doLogin()">Create Account</button>
+    </div>
+    <div class="login-divider">or continue with</div>
+    <div class="login-social">
+      <button class="login-social-btn" onclick="doLogin()">College SSO</button>
+      <button class="login-social-btn" onclick="doLogin()">LinkedIn</button>
+    </div>
+    <div class="login-foot">New here? <a onclick="switchAuthTab('signup',null)">Create account</a></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <img class="logo-img" src="photo.png" alt="PlaceTrack" style= "width: 200px; height:auto; display: block; margin:120 auto 20px ; ">
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="showPage('dashboard',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-link" onclick="showPage('opportunities',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Opportunities
+      </button>
+      <button class="nav-link" onclick="showPage('applications',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Applications
+      </button>
+      <button class="nav-link" onclick="showPage('companies',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        Companies
+      </button>
+      <button class="nav-link" onclick="showPage('messages',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+        <span class="msg-count">3</span>
+      </button>
+      <button class="nav-link" onclick="showPage('profile',this)">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Profile
+      </button>
+    </div>
+    <div class="nav-right">
+      <button class="nav-icon-btn" onclick="showPage('notifications',null)" title="Notifications">
+        <svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge" id="notifBadge">7</span>
+      </button>
+      <div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="showPage('profile',null)">
+        <div>
+          <div class="nav-user-name">Vaishnavi</div>
+          <div class="nav-user-role">SRM KTR &nbsp;·&nbsp; CHENNAI</div>
+        </div>
+        <div class="nav-avatar">VA</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="hero-section">
+        <div class="hero-greeting">WELCOME BACK! , <span>Vaishnavi</span></div>
+        <div class="hero-sub">Your placement journey is looking outstanding. 5 new opportunities match your profile today.</div>
+        <div class="hero-body">
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="showPage('opportunities',document.querySelectorAll('.nav-link')[1])">
+              <svg style="width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              Browse Opportunities
+            </button>
+            <button class="btn-outline" onclick="showPage('applications',document.querySelectorAll('.nav-link')[2])">My Applications</button>
+            <button class="btn-outline" onclick="showPage('messages',document.querySelectorAll('.nav-link')[4])">Messages</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="hero-stat-num">18</div><div class="hero-stat-label">Applied</div></div>
+            <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Hired</div></div>
+            <div class="hero-stat"><div class="hero-stat-num">7</div><div class="hero-stat-label">In Touch</div></div>
+            <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Interviews</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card purple">
+          <div class="metric-icon" style="background:var(--purple-glow)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--purple2)" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></div>
+          <div class="metric-num" style="color:var(--purple2)">18</div>
+          <div class="metric-label">Total Applications</div>
+          <div class="metric-trend trend-up">6 this week</div>
+        </div>
+        <div class="metric-card teal">
+          <div class="metric-icon" style="background:var(--teal-glow)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div class="metric-num" style="color:var(--teal)">3</div>
+          <div class="metric-label">Internships Done</div>
+          <div class="metric-trend trend-up">1 recently completed</div>
+        </div>
+        <div class="metric-card amber">
+          <div class="metric-icon" style="background:var(--amber-glow)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+          <div class="metric-num" style="color:var(--amber)">1</div>
+          <div class="metric-label">Jobs Secured</div>
+          <div class="metric-trend trend-up">Razorpay offer confirmed</div>
+        </div>
+        <div class="metric-card green">
+          <div class="metric-icon" style="background:var(--green-glow)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <div class="metric-num" style="color:var(--green)">72%</div>
+          <div class="metric-label">Response Rate</div>
+          <div class="metric-trend trend-up">Above average</div>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="card timeline-card">
+          <div class="section-header"><div class="section-title">Recent Activity</div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--purple)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Google — Interview Invite</div><div class="tl-meta">2 hours ago &nbsp;·&nbsp; Software Engineer Intern</div><div class="tl-badge-wrap"><span class="badge badge-intouch">In Touch</span></div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--teal)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Razorpay — Offer Letter Received</div><div class="tl-meta">Yesterday &nbsp;·&nbsp; Backend Engineer</div><div class="tl-badge-wrap"><span class="badge badge-hired">Hired</span></div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Swiggy — Applied to Product Manager</div><div class="tl-meta">2 days ago</div><div class="tl-badge-wrap"><span class="badge badge-applied">Applied</span></div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--amber)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Meesho — HR call scheduled</div><div class="tl-meta">3 days ago &nbsp;·&nbsp; ML Engineer</div><div class="tl-badge-wrap"><span class="badge badge-intouch">In Touch</span></div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--green)"></div></div><div class="tl-content"><div class="tl-title">Freshworks Internship Completed</div><div class="tl-meta">1 week ago &nbsp;·&nbsp; ML Intern</div><div class="tl-badge-wrap"><span class="badge badge-hired">Completed</span></div></div></div>
+        </div>
+        <div class="card chart-card">
+          <div class="section-header"><div class="section-title">Breakdown</div></div>
+          <div class="donut-wrap">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="24"/>
+              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--purple)" stroke-width="24" stroke-dasharray="166 210" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 80 80)"/>
+              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--teal)" stroke-width="24" stroke-dasharray="80 210" stroke-dashoffset="-166" stroke-linecap="round" transform="rotate(-90 80 80)"/>
+              <circle cx="80" cy="80" r="60" fill="none" stroke="var(--amber)" stroke-width="24" stroke-dasharray="70 210" stroke-dashoffset="-246" stroke-linecap="round" transform="rotate(-90 80 80)"/>
+            </svg>
+            <div class="donut-center"><div class="donut-num">18</div><div class="donut-lbl">total</div></div>
+          </div>
+          <div class="legend-row"><div class="legend-dot" style="background:var(--purple)"></div>Applied<div class="legend-val" style="color:var(--purple2)">7</div></div>
+          <div class="legend-row"><div class="legend-dot" style="background:var(--teal)"></div>Hired / Done<div class="legend-val" style="color:var(--teal)">4</div></div>
+          <div class="legend-row"><div class="legend-dot" style="background:var(--amber)"></div>In Touch<div class="legend-val" style="color:var(--amber)">7</div></div>
+        </div>
+      </div>
+      <div class="section-header">
+        <div class="section-title">Featured Opportunities</div>
+        <button class="see-all-btn" onclick="showPage('opportunities',document.querySelectorAll('.nav-link')[1])">See all 60+ openings</button>
+      </div>
+      <div class="opps-grid" id="dash-opps"></div>
+    </div>
+
+    <!-- OPPORTUNITIES -->
+    <div class="page" id="page-opportunities">
+      <div class="page-header">
+        <div class="page-title">Opportunities</div>
+        <div class="page-sub" id="opp-count-text">60 active openings across top companies</div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span>
+        <input class="search-input" type="text" placeholder="Search roles, companies, skills..." id="oppSearchInput" oninput="filterOpps()">
+      </div>
+      <div class="filter-row" id="opp-type-filters">
+        <button class="filter-chip active" onclick="setFilter('type','all',this)">All</button>
+        <button class="filter-chip" onclick="setFilter('type','internship',this)">Internships</button>
+        <button class="filter-chip" onclick="setFilter('type','job',this)">Full-time Jobs</button>
+        <button class="filter-chip" onclick="setFilter('type','remote',this)">Remote</button>
+      </div>
+      <div class="filter-row" id="opp-domain-filters">
+        <button class="filter-chip active" onclick="setFilter('domain','all',this)">All Domains</button>
+        <button class="filter-chip" onclick="setFilter('domain','tech',this)">Engineering</button>
+        <button class="filter-chip" onclick="setFilter('domain','product',this)">Product</button>
+        <button class="filter-chip" onclick="setFilter('domain','data',this)">Data & ML</button>
+        <button class="filter-chip" onclick="setFilter('domain','design',this)">Design</button>
+        <button class="filter-chip" onclick="setFilter('domain','finance',this)">Finance</button>
+        <button class="filter-chip" onclick="setFilter('domain','marketing',this)">Marketing</button>
+        <button class="filter-chip" onclick="setFilter('domain','ops',this)">Operations</button>
+      </div>
+      <div class="opps-grid" id="all-opps-grid"></div>
+    </div>
+
+    <!-- APPLICATIONS -->
+    <div class="page" id="page-applications">
+      <div class="page-header">
+        <div class="page-title">My Applications</div>
+        <div class="page-sub">Track every application across your placement journey</div>
+      </div>
+      <div class="filter-row" id="app-filters">
+        <button class="filter-chip active" onclick="setAppFilter('all',this)">All</button>
+        <button class="filter-chip" onclick="setAppFilter('applied',this)">Applied</button>
+        <button class="filter-chip" onclick="setAppFilter('hired',this)">Hired</button>
+        <button class="filter-chip" onclick="setAppFilter('intouch',this)">In Touch</button>
+      </div>
+      <div id="app-list-container"></div>
+    </div>
+
+    <!-- COMPANIES -->
+    <div class="page" id="page-companies">
+      <div class="page-header">
+        <div class="page-title">Top Companies</div>
+        <div class="page-sub">Explore companies actively hiring from campus</div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span>
+        <input class="search-input" type="text" placeholder="Search companies, sectors..." oninput="filterCompanies(this.value)">
+      </div>
+      <div class="filter-row" id="company-filters">
+        <button class="filter-chip active" onclick="setCompanyFilter('all',this)">All Sectors</button>
+        <button class="filter-chip" onclick="setCompanyFilter('tech',this)">Tech</button>
+        <button class="filter-chip" onclick="setCompanyFilter('fintech',this)">Fintech</button>
+        <button class="filter-chip" onclick="setCompanyFilter('ecommerce',this)">E-Commerce</button>
+        <button class="filter-chip" onclick="setCompanyFilter('saas',this)">SaaS</button>
+        <button class="filter-chip" onclick="setCompanyFilter('startup',this)">Startups</button>
+      </div>
+      <div class="companies-grid" id="companies-grid"></div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="page" id="page-messages">
+      <div class="page-header">
+        <div class="page-title">Messages</div>
+        <div class="page-sub">Direct recruiter communications</div>
+      </div>
+      <div class="chat-layout">
+        <div class="chat-sidebar">
+          <div class="chat-sidebar-head">
+            <div class="chat-sidebar-title">Conversations</div>
+            <span class="badge badge-new">3 new</span>
+          </div>
+          <div class="chat-list" id="chatSidebarList"></div>
+        </div>
+        <div class="chat-main-area">
+          <div class="chat-head" id="chatHead">
+            <div class="chat-av" id="chatHeadAv" style="background:#1a2a4a;color:#4a9eff">G</div>
+            <div class="chat-head-info">
+              <div class="chat-head-name" id="chatHeadName">Google Recruiting Team</div>
+              <div class="chat-head-status"><div class="status-dot"></div><span id="chatHeadRole">Software Engineer Intern</span></div>
+            </div>
+            <button class="btn-outline btn-sm">Schedule Call</button>
+          </div>
+          <div class="chat-messages" id="chatMsgs"></div>
+          <div class="chat-input-area">
+            <textarea class="chat-textarea" id="chatInput" placeholder="Type a message..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+            <button class="chat-send-btn" onclick="sendMsg()">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="page-profile">
+      <div class="profile-banner">
+        <div class="profile-body">
+          <div class="profile-av">VA</div>
+          <div class="profile-info">
+            <div class="profile-name">Vaishnavi</div>
+            <div class="profile-sub">B.Tech Computer Science &nbsp;·&nbsp; SRM Institute of Science and Technology, KTR &nbsp;·&nbsp; CGPA 9.75</div>
+            <div class="skills-row">
+              <span class="skill-chip">React</span><span class="skill-chip">Python</span><span class="skill-chip">Machine Learning</span>
+              <span class="skill-chip">Node.js</span><span class="skill-chip">SQL</span><span class="skill-chip">AWS</span>
+              <span class="skill-chip">Docker</span><span class="skill-chip">TensorFlow</span>
+              <button class="btn-outline btn-sm" style="border-radius:20px;font-size:11px;padding:5px 12px !important">+ Add Skill</button>
+            </div>
+          </div>
+          <div class="profile-score">
+            <svg class="score-ring" viewBox="0 0 90 90">
+              <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10"/>
+              <circle cx="45" cy="45" r="38" fill="none" stroke="url(#sg)" stroke-width="10" stroke-dasharray="208 239" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 45 45)"/>
+              <defs><linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5548d4"/><stop offset="100%" stop-color="#7c6af7"/></linearGradient></defs>
+              <text x="45" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="#9d8ff9" font-family="Space Grotesk,sans-serif">87</text>
+            </svg>
+            <div class="score-label">Profile Score</div>
+            <button class="btn-outline btn-sm" style="margin-top:10px;width:100%">Edit Profile</button>
+          </div>
+        </div>
+      </div>
+      <div class="profile-grid">
+        <div class="card" style="padding:1.5rem">
+          <div class="section-title" style="margin-bottom:1.2rem">Placement Progress</div>
+          <div class="progress-item"><div class="progress-top"><span>Profile Completion</span><span style="color:var(--purple2)">87%</span></div><div class="progress-track"><div class="progress-bar" style="width:87%;background:linear-gradient(90deg,var(--purple3),var(--purple))"></div></div></div>
+          <div class="progress-item"><div class="progress-top"><span>Applications Sent</span><span style="color:var(--teal)">18/25</span></div><div class="progress-track"><div class="progress-bar" style="width:72%;background:linear-gradient(90deg,var(--teal),#00a88a)"></div></div></div>
+          <div class="progress-item"><div class="progress-top"><span>Interview Success Rate</span><span style="color:var(--amber)">75%</span></div><div class="progress-track"><div class="progress-bar" style="width:75%;background:linear-gradient(90deg,var(--amber),#d4891e)"></div></div></div>
+          <div class="progress-item"><div class="progress-top"><span>Skill Match (Avg)</span><span style="color:var(--green)">82%</span></div><div class="progress-track"><div class="progress-bar" style="width:82%;background:linear-gradient(90deg,var(--green),#4a9a4a)"></div></div></div>
+          <div class="progress-item"><div class="progress-top"><span>Profile Views</span><span style="color:var(--blue)">94%</span></div><div class="progress-track"><div class="progress-bar" style="width:94%;background:linear-gradient(90deg,var(--blue),#3b87e0)"></div></div></div>
+        </div>
+        <div class="card" style="padding:1.5rem">
+          <div class="section-title" style="margin-bottom:1.2rem">Experience</div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--teal)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Backend Intern — Razorpay</div><div class="tl-meta">Jun 2024 – Aug 2024 &nbsp;·&nbsp; Rs.60K/mo</div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--purple)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">ML Intern — Freshworks</div><div class="tl-meta">Dec 2023 – Feb 2024 &nbsp;·&nbsp; Rs.45K/mo</div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--amber)"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Frontend Intern — Zoho</div><div class="tl-meta">May 2023 – Jul 2023 &nbsp;·&nbsp; Rs.35K/mo</div></div></div>
+          <div class="tl-item"><div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--blue)"></div></div><div class="tl-content"><div class="tl-title">Open Source Contributor — Mozilla</div><div class="tl-meta">Jan 2023 – Mar 2023</div></div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <div class="section-title" style="margin-bottom:1.2rem">Achievements</div>
+        <div class="achiev-row">
+          <div class="achiev-chip" style="background:var(--purple-glow);border-color:rgba(124,106,247,0.25)"><div class="achiev-icon">&#127941;</div><div class="achiev-title" style="color:var(--purple2)">Hackathon Winner</div><div class="achiev-sub" style="color:var(--text3)">HackVIT 2024</div></div>
+          <div class="achiev-chip" style="background:var(--teal-glow);border-color:rgba(0,212,170,0.25)"><div class="achiev-icon">&#128196;</div><div class="achiev-title" style="color:var(--teal)">AWS Certified</div><div class="achiev-sub" style="color:var(--text3)">Solutions Architect</div></div>
+          <div class="achiev-chip" style="background:var(--amber-glow);border-color:rgba(245,166,35,0.25)"><div class="achiev-icon">&#11088;</div><div class="achiev-title" style="color:var(--amber)">5-Star Coder</div><div class="achiev-sub" style="color:var(--text3)">HackerRank</div></div>
+          <div class="achiev-chip" style="background:var(--blue-glow);border-color:rgba(74,158,255,0.25)"><div class="achiev-icon">&#128279;</div><div class="achiev-title" style="color:var(--blue)">500+ GitHub</div><div class="achiev-sub" style="color:var(--text3)">Contributions</div></div>
+          <div class="achiev-chip" style="background:var(--green-glow);border-color:rgba(92,184,92,0.25)"><div class="achiev-icon">&#127891;</div><div class="achiev-title" style="color:var(--green)">Dept. Topper</div><div class="achiev-sub" style="color:var(--text3)">Sem 5 & 6</div></div>
+          <div class="achiev-chip" style="background:var(--pink-glow);border-color:rgba(232,121,249,0.25)"><div class="achiev-icon">&#127942;</div><div class="achiev-title" style="color:var(--pink)">CGPA 9.75</div><div class="achiev-sub" style="color:var(--text3)">SRM KTR</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="page" id="page-notifications">
+      <div class="page-header">
+        <div class="page-title">Notifications</div>
+        <div class="page-sub">Stay updated on your placement journey</div>
+      </div>
+      <div id="notif-container"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:4px" id="modalRole"></div>
+        <div style="font-size:14px;color:var(--text2)" id="modalCompany"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">x</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+const OPPS=[
+  {id:1,role:"Software Engineer Intern",company:"Google",logo:"G",lc:"#1a2a4a",lt:"#4a9eff",type:"internship",domain:"tech",tags:["Python","Go","Distributed Systems"],stipend:"Rs.1,20,000/mo",duration:"6 months",loc:"Bangalore",remote:false,status:"intouch",desc:"Join Google's core engineering team working on large-scale distributed systems. Collaborate with senior engineers on real products used by billions worldwide.",skills:["Python","System Design","Algorithms","Go"]},
+  {id:2,role:"Backend Engineer Intern",company:"Razorpay",logo:"R",lc:"#0d2520",lt:"#00d4aa",type:"internship",domain:"tech",tags:["Node.js","AWS","PostgreSQL"],stipend:"Rs.60,000/mo",duration:"3 months",loc:"Bangalore",remote:false,status:"hired",desc:"Build payment infrastructure powering India's digital economy. Create APIs serving millions of transactions daily.",skills:["Node.js","PostgreSQL","Redis","AWS"]},
+  {id:3,role:"Full-Stack Intern",company:"PhonePe",logo:"P",lc:"#0d2010",lt:"#5cb85c",type:"internship",domain:"tech",tags:["React","Java","MySQL"],stipend:"Rs.70,000/mo",duration:"6 months",loc:"Bangalore",remote:false,status:"open",desc:"Build features for India's leading UPI payment app with 500M+ users. Work across frontend React and backend Java microservices.",skills:["React","Spring Boot","MySQL","Kafka"]},
+  {id:4,role:"iOS Developer Intern",company:"Ola",logo:"O",lc:"#1f1a3a",lt:"#9d8ff9",type:"internship",domain:"tech",tags:["Swift","CoreML","XCode"],stipend:"Rs.50,000/mo",duration:"4 months",loc:"Bangalore",remote:false,status:"open",desc:"Build next-gen mobility features for Ola's iOS app used by millions of drivers and riders across India.",skills:["Swift","iOS SDK","CoreML","REST"]},
+  {id:5,role:"SDE-1",company:"Flipkart",logo:"F",lc:"#0d1a2a",lt:"#4a9eff",type:"job",domain:"tech",tags:["Java","Microservices","AWS"],stipend:"Rs.20 LPA",duration:"Full-time",loc:"Bangalore",remote:false,status:"applied",desc:"Engineer for Flipkart's supply chain and logistics platform processing 8M+ orders daily across India.",skills:["Java","Spring","Kafka","Docker"]},
+  {id:6,role:"Software Engineer",company:"Microsoft",logo:"M",lc:"#0a1a2a",lt:"#4a9eff",type:"job",domain:"tech",tags:["C++","Azure","TypeScript"],stipend:"Rs.28 LPA",duration:"Full-time",loc:"Hyderabad",remote:false,status:"open",desc:"Join Microsoft India's engineering team building Azure cloud products and developer tools used by millions globally.",skills:["C++","TypeScript","Azure","System Design"]},
+  {id:7,role:"Backend Developer",company:"Zepto",logo:"Z",lc:"#2a0d0d",lt:"#ff6b6b",type:"job",domain:"tech",tags:["Go","Kafka","PostgreSQL"],stipend:"Rs.18 LPA",duration:"Full-time",loc:"Mumbai",remote:false,status:"open",desc:"Build the backend that powers Zepto's 10-minute grocery delivery platform serving millions of customers.",skills:["Go","PostgreSQL","Redis","Kafka"]},
+  {id:8,role:"DevOps Intern",company:"Freshworks",logo:"F",lc:"#0d2010",lt:"#5cb85c",type:"internship",domain:"tech",tags:["Docker","K8s","Terraform"],stipend:"Rs.45,000/mo",duration:"3 months",loc:"Chennai",remote:false,status:"intouch",desc:"Automate and scale cloud infrastructure supporting Freshworks' global SaaS products across 50+ countries.",skills:["Kubernetes","Terraform","AWS","CI/CD"]},
+  {id:9,role:"Android Developer",company:"Meesho",logo:"M",lc:"#1f1530",lt:"#9d8ff9",type:"internship",domain:"tech",tags:["Kotlin","Jetpack","MVVM"],stipend:"Rs.55,000/mo",duration:"6 months",loc:"Bangalore",remote:true,status:"open",desc:"Build Android features for Meesho's social commerce app used by 150M+ shoppers across Tier 2 and 3 India.",skills:["Kotlin","Jetpack Compose","MVVM","REST"]},
+  {id:10,role:"Cloud Engineer",company:"Amazon",logo:"A",lc:"#1a1000",lt:"#f5a623",type:"job",domain:"tech",tags:["AWS","Python","CDK"],stipend:"Rs.32 LPA",duration:"Full-time",loc:"Hyderabad",remote:false,status:"open",desc:"Design and build AWS infrastructure products serving enterprise customers globally.",skills:["AWS","Python","CDK","Linux"]},
+  {id:11,role:"Security Engineer",company:"Zomato",logo:"Z",lc:"#2a0d0d",lt:"#ff6b6b",type:"job",domain:"tech",tags:["Cybersecurity","Python","SIEM"],stipend:"Rs.22 LPA",duration:"Full-time",loc:"Gurugram",remote:false,status:"open",desc:"Protect Zomato's platform and user data across web and mobile applications serving 100M+ customers.",skills:["Pen Testing","Python","SIEM","OWASP"]},
+  {id:12,role:"Blockchain Intern",company:"Polygon",logo:"P",lc:"#1a0d2a",lt:"#9d8ff9",type:"internship",domain:"tech",tags:["Solidity","Web3","Rust"],stipend:"Rs.80,000/mo",duration:"3 months",loc:"Remote",remote:true,status:"open",desc:"Build smart contracts and DeFi protocols on Polygon's Layer 2 blockchain network.",skills:["Solidity","Rust","Web3.js","DeFi"]},
+  {id:13,role:"Data Science Intern",company:"CRED",logo:"C",lc:"#1f1530",lt:"#9d8ff9",type:"internship",domain:"data",tags:["Python","ML","Spark"],stipend:"Rs.55,000/mo",duration:"6 months",loc:"Bangalore",remote:true,status:"applied",desc:"Build ML models to understand credit behaviour and personalize financial products for CRED's premium user base of 12M+ members.",skills:["Python","Scikit-learn","Spark","SQL"]},
+  {id:14,role:"ML Engineer",company:"Meesho",logo:"M",lc:"#1f1530",lt:"#9d8ff9",type:"job",domain:"data",tags:["TensorFlow","Kafka","Python"],stipend:"Rs.22 LPA",duration:"Full-time",loc:"Bangalore",remote:true,status:"open",desc:"Build recommendation systems that help 150M+ shoppers discover products they love on Meesho's platform.",skills:["Python","TensorFlow","Spark","Kafka"]},
+  {id:15,role:"Analytics Intern",company:"Paytm",logo:"P",lc:"#0d2010",lt:"#5cb85c",type:"internship",domain:"data",tags:["SQL","Python","Tableau"],stipend:"Rs.40,000/mo",duration:"3 months",loc:"Noida",remote:true,status:"open",desc:"Turn data into decisions for Paytm's financial services and payments division serving 350M+ users.",skills:["SQL","Python","Power BI","Statistics"]},
+  {id:16,role:"Research Scientist Intern",company:"Google",logo:"G",lc:"#1a2a4a",lt:"#4a9eff",type:"internship",domain:"data",tags:["Deep Learning","PyTorch","NLP"],stipend:"Rs.1,40,000/mo",duration:"3 months",loc:"Bangalore",remote:false,status:"open",desc:"Conduct cutting-edge AI research on large language models and multimodal AI at Google Research India.",skills:["PyTorch","NLP","Research","Mathematics"]},
+  {id:17,role:"Data Analyst",company:"Nykaa",logo:"N",lc:"#2a0d1a",lt:"#e879f9",type:"job",domain:"data",tags:["SQL","Python","BI Tools"],stipend:"Rs.12 LPA",duration:"Full-time",loc:"Mumbai",remote:false,status:"open",desc:"Drive business intelligence and analytics for India's leading beauty e-commerce platform.",skills:["SQL","Python","Tableau","Excel"]},
+  {id:18,role:"AI/ML Intern",company:"Samsung",logo:"S",lc:"#0a1a30",lt:"#4a9eff",type:"internship",domain:"data",tags:["Python","Computer Vision","PyTorch"],stipend:"Rs.65,000/mo",duration:"6 months",loc:"Bangalore",remote:false,status:"open",desc:"Build computer vision and on-device AI models for Samsung's flagship Galaxy devices used by 300M+ users.",skills:["Python","PyTorch","OpenCV","C++"]},
+  {id:19,role:"Product Manager",company:"Swiggy",logo:"S",lc:"#1a1000",lt:"#f5a623",type:"job",domain:"product",tags:["Product","Analytics","Growth"],stipend:"Rs.18 LPA",duration:"Full-time",loc:"Bangalore",remote:false,status:"applied",desc:"Drive product strategy for Swiggy's hyperlocal delivery experience. Own the roadmap for our merchant partner platform.",skills:["Product Sense","SQL","User Research","Roadmapping"]},
+  {id:20,role:"APM Intern",company:"Flipkart",logo:"F",lc:"#0d1a2a",lt:"#4a9eff",type:"internship",domain:"product",tags:["Product","Data","Strategy"],stipend:"Rs.75,000/mo",duration:"6 months",loc:"Bangalore",remote:false,status:"open",desc:"Associate Product Manager intern program — one of India's most coveted product roles with full-time offer for top performers.",skills:["Product Thinking","SQL","Communication","Analytics"]},
+  {id:21,role:"Product Intern",company:"Zomato",logo:"Z",lc:"#2a0d0d",lt:"#ff6b6b",type:"internship",domain:"product",tags:["UX","Analytics","A/B Testing"],stipend:"Rs.60,000/mo",duration:"3 months",loc:"Gurugram",remote:false,status:"open",desc:"Work on product experiences for Zomato's core food delivery, Hyperpure, and Blinkit products.",skills:["Product Sense","Figma","SQL","A/B Testing"]},
+  {id:22,role:"Growth PM",company:"CRED",logo:"C",lc:"#1f1530",lt:"#9d8ff9",type:"job",domain:"product",tags:["Growth","Experiments","SQL"],stipend:"Rs.20 LPA",duration:"Full-time",loc:"Bangalore",remote:false,status:"open",desc:"Drive user acquisition, activation, and retention through data-driven experiments on CRED's premium financial platform.",skills:["Growth Hacking","SQL","Analytics","Product Strategy"]},
+  {id:23,role:"Design Intern",company:"Nykaa",logo:"N",lc:"#2a0d1a",lt:"#e879f9",type:"internship",domain:"design",tags:["Figma","UX Research","Motion"],stipend:"Rs.35,000/mo",duration:"3 months",loc:"Mumbai",remote:true,status:"open",desc:"Create beautiful, conversion-optimized experiences for India's leading beauty commerce platform.",skills:["Figma","User Research","Prototyping","Motion Design"]},
+  {id:24,role:"UI/UX Designer",company:"PhonePe",logo:"P",lc:"#0d2010",lt:"#5cb85c",type:"job",domain:"design",tags:["Figma","Design Systems","Research"],stipend:"Rs.16 LPA",duration:"Full-time",loc:"Bangalore",remote:false,status:"open",desc:"Design delightful payment experiences for PhonePe's 500M+ users across India.",skills:["Figma","Design Systems","User Research","Prototyping"]},
+  {id:25,role:"Visual Design Intern",company:"Swiggy",logo:"S",lc:"#1a1000",lt:"#f5a623",type:"internship",domain:"design",tags:["Illustrator","After Effects","Figma"],stipend:"Rs.30,000/mo",duration:"3 months",loc:"Bangalore",remote:true,status:"open",desc:"Create visual identity, marketing creatives, and motion graphics for Swiggy's brand across digital platforms.",skills:["Adobe Suite","Figma","Motion Graphics","Brand Design"]},
+  {id:26,role:"Product Designer",company:"Razorpay",logo:"R",lc:"#0d2520",lt:"#00d4aa",type:"job",domain:"design",tags:["Figma","B2B Design","Research"],stipend:"Rs.18 LPA",duration:"Full-time",loc:"Bangalore",remote:false,status:"open",desc:"Design Razorpay's fintech products used by 8M+ businesses. Own design for dashboard, checkout, and analytics products.",skills:["Figma","B2B UX","Design Systems","Research"]},
+  {id:27,role:"Investment Banking Analyst",company:"Goldman Sachs",logo:"G",lc:"#0d1a10",lt:"#5cb85c",type:"job",domain:"finance",tags:["Finance","Excel","Modelling"],stipend:"Rs.35 LPA",duration:"Full-time",loc:"Mumbai",remote:false,status:"open",desc:"Join Goldman Sachs IBD in Mumbai working on M&A, ECM, and DCM transactions for India's top corporations.",skills:["Financial Modelling","Excel","PowerPoint","Valuation"]},
+  {id:28,role:"Quant Intern",company:"DE Shaw",logo:"D",lc:"#0a1a10",lt:"#5cb85c",type:"internship",domain:"finance",tags:["Python","Statistics","Quant Finance"],stipend:"Rs.2,00,000/mo",duration:"2 months",loc:"Hyderabad",remote:false,status:"open",desc:"Build quantitative trading strategies and risk models at one of the world's most prestigious quant hedge funds.",skills:["Python","Statistics","Linear Algebra","C++"]},
+  {id:29,role:"Risk Analyst Intern",company:"HDFC Bank",logo:"H",lc:"#0d1a2a",lt:"#4a9eff",type:"internship",domain:"finance",tags:["Excel","SQL","Risk Modelling"],stipend:"Rs.25,000/mo",duration:"3 months",loc:"Mumbai",remote:false,status:"open",desc:"Analyze credit risk and build risk models for HDFC Bank's retail lending portfolio worth Rs.15 Lakh Crores.",skills:["Excel","SQL","Statistics","Risk Management"]},
+  {id:30,role:"Equity Research Intern",company:"ICICI Securities",logo:"I",lc:"#1a0a0a",lt:"#ff6b6b",type:"internship",domain:"finance",tags:["Research","Excel","Bloomberg"],stipend:"Rs.20,000/mo",duration:"2 months",loc:"Mumbai",remote:false,status:"open",desc:"Research and analyze listed companies across sectors for institutional investors and HNIs.",skills:["Financial Analysis","Excel","Bloomberg","Report Writing"]},
+  {id:31,role:"Growth Marketing Intern",company:"Zepto",logo:"Z",lc:"#2a0d0d",lt:"#ff6b6b",type:"internship",domain:"marketing",tags:["Digital Marketing","Meta Ads","Analytics"],stipend:"Rs.30,000/mo",duration:"3 months",loc:"Mumbai",remote:false,status:"open",desc:"Drive user acquisition through performance marketing channels. Manage Rs.50L+ monthly ad spends on Meta and Google.",skills:["Meta Ads","Google Ads","Analytics","Excel"]},
+  {id:32,role:"Brand Marketing",company:"Myntra",logo:"M",lc:"#1f1530",lt:"#9d8ff9",type:"job",domain:"marketing",tags:["Brand","Content","Campaigns"],stipend:"Rs.12 LPA",duration:"Full-time",loc:"Bangalore",remote:false,status:"open",desc:"Build Myntra's fashion brand identity and drive high-impact marketing campaigns reaching 50M+ fashion enthusiasts.",skills:["Brand Strategy","Content","Campaign Management","Social Media"]},
+  {id:33,role:"Content Marketing Intern",company:"Freshworks",logo:"F",lc:"#0d2010",lt:"#5cb85c",type:"internship",domain:"marketing",tags:["Content","SEO","Copywriting"],stipend:"Rs.25,000/mo",duration:"3 months",loc:"Chennai",remote:true,status:"open",desc:"Create compelling B2B content that drives leads and builds Freshworks' thought leadership in the global SaaS market.",skills:["Writing","SEO","HubSpot","Content Strategy"]},
+  {id:34,role:"Operations Intern",company:"Amazon",logo:"A",lc:"#1a1000",lt:"#f5a623",type:"internship",domain:"ops",tags:["Supply Chain","Analytics","Process"],stipend:"Rs.50,000/mo",duration:"3 months",loc:"Hyderabad",remote:false,status:"open",desc:"Optimize Amazon India's last-mile delivery and fulfillment operations serving 100M+ customers.",skills:["Excel","SQL","Process Optimization","Logistics"]},
+  {id:35,role:"Business Analyst",company:"McKinsey",logo:"M",lc:"#0a1530",lt:"#4a9eff",type:"job",domain:"ops",tags:["Strategy","Excel","Consulting"],stipend:"Rs.30 LPA",duration:"Full-time",loc:"Mumbai",remote:false,status:"open",desc:"Solve India's most complex business problems as a Business Analyst at McKinsey's Mumbai office.",skills:["Problem Solving","Excel","PowerPoint","Communication"]},
+  {id:36,role:"Program Manager Intern",company:"Microsoft",logo:"M",lc:"#0a1a2a",lt:"#4a9eff",type:"internship",domain:"ops",tags:["Project Management","Agile","Excel"],stipend:"Rs.90,000/mo",duration:"6 months",loc:"Hyderabad",remote:false,status:"open",desc:"Manage cross-functional engineering programs at Microsoft India, driving alignment across product and engineering teams.",skills:["Agile","JIRA","Communication","Stakeholder Management"]},
+];
+
+const COMPANIES=[
+  {name:"Google",logo:"G",lc:"#1a2a4a",lt:"#4a9eff",sector:"tech",domain:"Technology",openings:12,hired:1240,rating:4.8,stipend:"Rs.1.4L/mo",tags:["SWE","ML","PM","Design"]},
+  {name:"Microsoft",logo:"M",lc:"#0a1a2a",lt:"#4a9eff",sector:"tech",domain:"Technology",openings:9,hired:980,rating:4.7,stipend:"Rs.90K/mo",tags:["Azure","SWE","PM","DevOps"]},
+  {name:"Amazon",logo:"A",lc:"#1a1000",lt:"#f5a623",sector:"tech",domain:"E-Commerce & Cloud",openings:14,hired:1100,rating:4.5,stipend:"Rs.50K/mo",tags:["AWS","SDE","Operations","PM"]},
+  {name:"Razorpay",logo:"R",lc:"#0d2520",lt:"#00d4aa",sector:"fintech",domain:"Fintech",openings:8,hired:340,rating:4.6,stipend:"Rs.70K/mo",tags:["Backend","React","DevOps","Design"]},
+  {name:"PhonePe",logo:"P",lc:"#0d2010",lt:"#5cb85c",sector:"fintech",domain:"Payments",openings:10,hired:450,rating:4.5,stipend:"Rs.70K/mo",tags:["Full-Stack","Android","iOS","Design"]},
+  {name:"Swiggy",logo:"S",lc:"#1a1000",lt:"#f5a623",sector:"startup",domain:"Food Tech",openings:7,hired:520,rating:4.4,stipend:"Rs.60K/mo",tags:["Product","SWE","Data","Marketing"]},
+  {name:"Zomato",logo:"Z",lc:"#2a0d0d",lt:"#ff6b6b",sector:"startup",domain:"Food & Grocery",openings:8,hired:460,rating:4.3,stipend:"Rs.60K/mo",tags:["SWE","Product","Design","Security"]},
+  {name:"Zepto",logo:"Z",lc:"#2a0d0d",lt:"#ff6b6b",sector:"startup",domain:"Quick Commerce",openings:9,hired:210,rating:4.3,stipend:"Rs.30K/mo",tags:["Backend","Marketing","Ops","Growth"]},
+  {name:"CRED",logo:"C",lc:"#1f1530",lt:"#9d8ff9",sector:"fintech",domain:"Fintech & Rewards",openings:6,hired:180,rating:4.7,stipend:"Rs.55K/mo",tags:["Data Science","Product","Design","Growth"]},
+  {name:"Flipkart",logo:"F",lc:"#0d1a2a",lt:"#4a9eff",sector:"ecommerce",domain:"E-Commerce",openings:13,hired:890,rating:4.4,stipend:"Rs.75K/mo",tags:["SDE","PM","Data","Supply Chain"]},
+  {name:"Meesho",logo:"M",lc:"#1f1530",lt:"#9d8ff9",sector:"ecommerce",domain:"Social Commerce",openings:7,hired:240,rating:4.4,stipend:"Rs.55K/mo",tags:["ML","Android","Product","Growth"]},
+  {name:"Freshworks",logo:"F",lc:"#0d2010",lt:"#5cb85c",sector:"saas",domain:"SaaS",openings:8,hired:380,rating:4.6,stipend:"Rs.45K/mo",tags:["SWE","DevOps","Marketing","Content"]},
+  {name:"Goldman Sachs",logo:"G",lc:"#0d1a10",lt:"#5cb85c",sector:"fintech",domain:"Investment Banking",openings:4,hired:280,rating:4.5,stipend:"Rs.35 LPA",tags:["Finance","Quant","Risk","IBD"]},
+  {name:"DE Shaw",logo:"D",lc:"#0a1a10",lt:"#5cb85c",sector:"fintech",domain:"Quant Finance",openings:3,hired:120,rating:4.8,stipend:"Rs.2L/mo",tags:["Quant","SWE","Research","Finance"]},
+  {name:"Samsung",logo:"S",lc:"#0a1a30",lt:"#4a9eff",sector:"tech",domain:"Electronics & AI",openings:6,hired:320,rating:4.3,stipend:"Rs.65K/mo",tags:["AI/ML","Android","Firmware","Research"]},
+  {name:"Nykaa",logo:"N",lc:"#2a0d1a",lt:"#e879f9",sector:"ecommerce",domain:"Beauty Commerce",openings:5,hired:180,rating:4.4,stipend:"Rs.35K/mo",tags:["Tech","Design","Data","Marketing"]},
+  {name:"Paytm",logo:"P",lc:"#0d2010",lt:"#5cb85c",sector:"fintech",domain:"Payments",openings:9,hired:560,rating:4.1,stipend:"Rs.40K/mo",tags:["SWE","Analytics","Product","Ops"]},
+  {name:"Polygon",logo:"P",lc:"#1a0d2a",lt:"#9d8ff9",sector:"tech",domain:"Web3 & Blockchain",openings:4,hired:60,rating:4.6,stipend:"Rs.80K/mo",tags:["Solidity","Web3","Rust","Research"]},
+  {name:"Myntra",logo:"M",lc:"#1f1530",lt:"#9d8ff9",sector:"ecommerce",domain:"Fashion Tech",openings:6,hired:310,rating:4.3,stipend:"Rs.30K/mo",tags:["SWE","Design","Marketing","Data"]},
+  {name:"McKinsey",logo:"M",lc:"#0a1530",lt:"#4a9eff",sector:"startup",domain:"Consulting",openings:3,hired:95,rating:4.7,stipend:"Rs.30 LPA",tags:["Strategy","Analytics","Consulting","Finance"]},
+];
+
+const CONVOS=[
+  {id:0,company:"Google",av:"G",lc:"#1a2a4a",lt:"#4a9eff",role:"Software Engineer Intern",preview:"We'd like to schedule your interview",time:"2h ago",unread:true,msgs:[
+    {from:"company",text:"Hi Vaishnavi! We were thoroughly impressed by your application for the Software Engineer Intern role at Google India.",time:"10:30 AM"},
+    {from:"company",text:"We'd love to invite you for a technical interview round. Could you share your availability for next week?",time:"10:32 AM"},
+    {from:"user",text:"Thank you so much! I am available Monday to Wednesday, 10 AM to 5 PM IST. Looking forward to it!",time:"10:48 AM"},
+    {from:"company",text:"Perfect! Scheduled for Tuesday June 25th at 2 PM IST. A Google Meet link will arrive via email. The interview is 45 minutes — one DSA coding round and a brief system design discussion. Best of luck!",time:"11:05 AM"},
+  ]},
+  {id:1,company:"Razorpay",av:"R",lc:"#0d2520",lt:"#00d4aa",role:"Backend Intern",preview:"Congratulations! Offer letter sent",time:"Yesterday",unread:true,msgs:[
+    {from:"company",text:"Hey Vaishnavi! Great news from the Razorpay team. After reviewing your technical round performance, we are thrilled to extend you an offer!",time:"3:00 PM"},
+    {from:"company",text:"Your stipend will be Rs.60,000/month for 3 months starting July 1st. The official offer letter has been sent to your registered email.",time:"3:02 PM"},
+    {from:"user",text:"This is incredible! Thank you so much to the entire team! I will carefully review the offer and get back by tomorrow.",time:"4:18 PM"},
+    {from:"company",text:"We are so excited to have you on board! Feel free to reach out if you have any questions about the offer or onboarding process.",time:"4:25 PM"},
+  ]},
+  {id:2,company:"Freshworks",av:"F",lc:"#0d2010",lt:"#5cb85c",role:"DevOps Intern",preview:"Quick call to discuss the role?",time:"Monday",unread:true,msgs:[
+    {from:"company",text:"Hi Vaishnavi, this is Priya from Freshworks HR. We noticed your strong profile and application for the DevOps Intern role.",time:"9:00 AM"},
+    {from:"company",text:"We'd love to schedule a quick 15-minute exploratory call to discuss the role and your experience with Kubernetes and AWS. Are you available this week?",time:"9:02 AM"},
+  ]},
+  {id:3,company:"Meesho",av:"M",lc:"#1f1530",lt:"#9d8ff9",role:"ML Engineer",preview:"HR call scheduled for Thursday",time:"3 days ago",unread:false,msgs:[
+    {from:"company",text:"Hello Vaishnavi! We are moving you to the next stage of our ML Engineer hiring process.",time:"11:30 AM"},
+    {from:"company",text:"An HR call has been scheduled for Thursday at 11 AM IST. Please accept the calendar invite. We will discuss the role, team, and compensation details.",time:"11:31 AM"},
+    {from:"user",text:"Thank you! I have accepted the calendar invite and am looking forward to the conversation on Thursday.",time:"12:00 PM"},
+  ]},
+  {id:4,company:"Swiggy",av:"S",lc:"#1a1000",lt:"#f5a623",role:"Product Manager",preview:"Application under review",time:"5 days ago",unread:false,msgs:[
+    {from:"company",text:"Thank you for applying to the Product Manager role at Swiggy! We have received your application and our hiring team is currently reviewing it.",time:"10:00 AM"},
+    {from:"company",text:"Given the volume of applications, the review process typically takes 2-3 weeks. We will reach out if your profile is shortlisted for the next round.",time:"10:01 AM"},
+  ]},
+];
+
+const NOTIFS=[
+  {icon:"&#128197;",bg:"var(--purple-glow)",title:"Interview invite from Google",sub:"Software Engineer Intern - Tuesday June 25, 2PM IST. Google Meet link sent to your email.",time:"2 hours ago",unread:true},
+  {icon:"&#10003;",bg:"var(--teal-glow)",title:"Congratulations! You have been hired at Razorpay",sub:"Backend Intern - Rs.60,000/month. Offer letter sent to your registered email.",time:"Yesterday",unread:true},
+  {icon:"&#128172;",bg:"var(--amber-glow)",title:"New message from Freshworks HR",sub:"Priya from HR wants to schedule an exploratory call for DevOps Intern role.",time:"Monday",unread:true},
+  {icon:"&#128222;",bg:"var(--amber-glow)",title:"HR call scheduled with Meesho",sub:"ML Engineer round - Thursday 11 AM IST. Calendar invite sent.",time:"3 days ago",unread:true},
+  {icon:"&#128188;",bg:"var(--blue-glow)",title:"12 new opportunities match your profile",sub:"Google Research, Microsoft, DE Shaw, Polygon and 8 more companies are hiring.",time:"Yesterday",unread:true},
+  {icon:"&#11088;",bg:"var(--green-glow)",title:"Profile score improved to 87/100",sub:"Adding more projects and certifications will push it to 90+",time:"2 days ago",unread:false},
+  {icon:"&#128276;",bg:"var(--purple-glow)",title:"Application deadline approaching",sub:"Goldman Sachs Quant Analyst - closes in 2 days",time:"3 days ago",unread:false},
+];
+
+// ===================== STATE =====================
+let oppTypeFilter='all',oppDomainFilter='all',appFilter='all',companyFilter='all',activeChat=0;
+
+// ===================== AUTH =====================
+function switchAuthTab(tab,btn){
+  document.querySelectorAll('.login-tab').forEach(b=>b.classList.remove('active'));
+  if(btn){btn.classList.add('active')}else{const tabs=document.querySelectorAll('.login-tab');(tab==='signup'?tabs[1]:tabs[0]).classList.add('active')}
+  document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('signupForm').style.display=tab==='signup'?'block':'none';
+  document.getElementById('loginError').style.display='none';
+}
+function doLogin(){
+  const e=document.getElementById('loginEmail');
+  const p=document.getElementById('loginPass');
+  if(document.getElementById('loginForm').style.display!=='none'){
+    if(!e||e.value!=='demo@placetrack.in'||!p||p.value!=='demo123'){
+      document.getElementById('loginError').style.display='block';return;
+    }
+  }
+  const lp=document.getElementById('loginPage');
+  lp.style.transition='opacity 0.5s';lp.style.opacity='0';
+  setTimeout(()=>{lp.style.display='none';const app=document.getElementById('app');app.style.display='flex';renderAll();},500);
+}
+
+// ===================== NAVIGATION =====================
+function showPage(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg)pg.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(name==='messages')renderChat();
+  if(name==='notifications'){renderNotifs();const nb=document.getElementById('notifBadge');if(nb)nb.style.display='none';}
+}
+
+// ===================== HELPERS =====================
+function statusBadge(s){
+  const m={open:'badge-open',applied:'badge-applied',hired:'badge-hired',intouch:'badge-intouch'};
+  const l={open:'Open',applied:'Applied',hired:'Hired',intouch:'In Touch'};
+  return '<span class="badge '+(m[s]||'badge-open')+'">'+(l[s]||s)+'</span>';
+}
+function applyBtn(o){
+  if(o.status==='open')return '<button class="apply-btn apply-open" onclick="applyToOpp(event,'+o.id+')">Apply Now</button>';
+  if(o.status==='applied')return '<button class="apply-btn apply-applied" disabled>Applied</button>';
+  if(o.status==='hired')return '<button class="apply-btn apply-hired" disabled>Hired</button>';
+  if(o.status==='intouch')return '<button class="apply-btn apply-intouch" disabled>In Touch</button>';
+  return '';
+}
+function oppCard(o){
+  return '<div class="opp-card" onclick="openModal('+o.id+')">'
+    +'<div class="opp-header">'
+    +'<div class="company-logo" style="background:'+o.lc+';color:'+o.lt+'">'+o.logo+'</div>'
+    +'<div class="opp-badges"><span class="badge '+(o.type==='internship'?'badge-internship':'badge-job')+'">'+(o.type==='internship'?'Internship':'Full-time')+'</span>'
+    +(o.remote?'<span class="badge badge-remote">Remote</span>':'')+statusBadge(o.status)+'</div></div>'
+    +'<div class="opp-role">'+o.role+'</div>'
+    +'<div class="opp-company-loc">'+o.company+' <span style="color:var(--text3)"> &middot; </span> '+o.loc+'</div>'
+    +'<div class="opp-tags">'+o.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'
+    +'<div class="opp-footer"><div><div class="opp-stipend">'+o.stipend+'</div><div class="opp-meta">'+o.duration+'</div></div>'+applyBtn(o)+'</div>'
+    +'</div>';
+}
+function applyToOpp(e,id){
+  e.stopPropagation();
+  const o=OPPS.find(x=>x.id===id);
+  if(o&&o.status==='open'){o.status='applied';renderAll();}
+}
+
+// ===================== RENDER =====================
+function renderAll(){
+  renderDashOpps();filterOpps();renderApps();renderCompanies();renderNotifs();
+}
+function renderDashOpps(){
+  const el=document.getElementById('dash-opps');
+  if(!el)return;
+  const list=OPPS.filter(o=>o.status==='intouch'||o.status==='hired').concat(OPPS.filter(o=>o.status==='open')).slice(0,6);
+  el.innerHTML=list.map(oppCard).join('');
+}
+function filterOpps(){
+  const q=(document.getElementById('oppSearchInput')||{value:''}).value.toLowerCase();
+  let list=OPPS;
+  if(oppTypeFilter==='internship')list=list.filter(o=>o.type==='internship');
+  else if(oppTypeFilter==='job')list=list.filter(o=>o.type==='job');
+  else if(oppTypeFilter==='remote')list=list.filter(o=>o.remote);
+  if(oppDomainFilter!=='all')list=list.filter(o=>o.domain===oppDomainFilter);
+  if(q)list=list.filter(o=>o.role.toLowerCase().includes(q)||o.company.toLowerCase().includes(q)||o.tags.some(t=>t.toLowerCase().includes(q)));
+  const el=document.getElementById('all-opps-grid');
+  if(el)el.innerHTML=list.length?list.map(oppCard).join(''):'<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="60" height="60"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div><div class="empty-text">No opportunities found. Try different filters.</div></div>';
+  const c=document.getElementById('opp-count-text');
+  if(c)c.textContent=list.length+' opening'+(list.length!==1?'s':'')+' found';
+}
+function setFilter(kind,val,btn){
+  if(kind==='type'){oppTypeFilter=val;document.querySelectorAll('#opp-type-filters .filter-chip').forEach(b=>b.classList.remove('active'));}
+  else{oppDomainFilter=val;document.querySelectorAll('#opp-domain-filters .filter-chip').forEach(b=>b.classList.remove('active'));}
+  if(btn)btn.classList.add('active');
+  filterOpps();
+}
+function renderApps(){
+  const apps=OPPS.filter(o=>o.status!=='open');
+  const list=appFilter==='all'?apps:apps.filter(o=>o.status===appFilter);
+  const el=document.getElementById('app-list-container');
+  if(!el)return;
+  if(!list.length){el.innerHTML='<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="60" height="60"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div class="empty-text">No applications in this category.</div></div>';return;}
+  el.innerHTML=list.map(o=>'<div class="app-row" onclick="openModal('+o.id+')">'
+    +'<div class="company-logo" style="background:'+o.lc+';color:'+o.lt+';width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0">'+o.logo+'</div>'
+    +'<div class="app-row-info"><div class="app-row-role">'+o.role+'</div><div class="app-row-company">'+o.company+' &middot; '+o.loc+' &middot; '+o.stipend+'</div>'
+    +'<div class="app-row-tags">'+o.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div></div>'
+    +'<div class="app-row-right">'+statusBadge(o.status)+'<span style="font-size:11px;color:var(--text3)">'+o.duration+'</span></div></div>').join('');
+}
+function setAppFilter(f,btn){
+  appFilter=f;
+  document.querySelectorAll('#app-filters .filter-chip').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderApps();
+}
+function renderCompanies(filter){
+  const f=filter||companyFilter;
+  let list=f==='all'?COMPANIES:COMPANIES.filter(c=>c.sector===f);
+  const el=document.getElementById('companies-grid');
+  if(!el)return;
+  el.innerHTML=list.map(c=>'<div class="company-card" onclick="showCompanyOpps(\''+c.name+'\')">'
+    +'<div class="company-card-header">'
+    +'<div class="company-logo-lg" style="background:'+c.lc+';color:'+c.lt+'">'+c.logo+'</div>'
+    +'<div><div class="company-name">'+c.name+'</div><div class="company-domain">'+c.domain+'</div></div></div>'
+    +'<div class="company-stats-row">'
+    +'<div><div class="cstat-num" style="color:var(--purple2)">'+c.openings+'</div><div class="cstat-label">Openings</div></div>'
+    +'<div><div class="cstat-num" style="color:var(--teal)">'+c.hired+'+</div><div class="cstat-label">Hired</div></div>'
+    +'<div><div class="cstat-num" style="color:var(--amber);font-size:14px;font-weight:700;padding-top:3px">'+c.stipend+'</div><div class="cstat-label">Max Offer</div></div></div>'
+    +'<div class="company-tags-row">'+c.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'
+    +'<div class="company-footer"><div class="rating">&#9733; '+c.rating+'</div>'
+    +'<button class="btn-primary btn-sm" onclick="event.stopPropagation();showCompanyOpps(\''+c.name+'\')">View Jobs</button></div></div>').join('');
+}
+function setCompanyFilter(f,btn){
+  companyFilter=f;
+  document.querySelectorAll('#company-filters .filter-chip').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderCompanies(f);
+}
+function filterCompanies(q){
+  let list=q?COMPANIES.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.domain.toLowerCase().includes(q.toLowerCase())):COMPANIES;
+  const f=companyFilter;
+  if(f!=='all')list=list.filter(c=>c.sector===f);
+  const el=document.getElementById('companies-grid');
+  if(el)el.innerHTML=list.map(c=>'<div class="company-card" onclick="showCompanyOpps(\''+c.name+'\')">'
+    +'<div class="company-card-header"><div class="company-logo-lg" style="background:'+c.lc+';color:'+c.lt+'">'+c.logo+'</div>'
+    +'<div><div class="company-name">'+c.name+'</div><div class="company-domain">'+c.domain+'</div></div></div>'
+    +'<div class="company-stats-row">'
+    +'<div><div class="cstat-num" style="color:var(--purple2)">'+c.openings+'</div><div class="cstat-label">Openings</div></div>'
+    +'<div><div class="cstat-num" style="color:var(--teal)">'+c.hired+'+</div><div class="cstat-label">Hired</div></div>'
+    +'<div><div class="cstat-num" style="color:var(--amber);font-size:14px;font-weight:700;padding-top:3px">'+c.stipend+'</div><div class="cstat-label">Max Offer</div></div></div>'
+    +'<div class="company-tags-row">'+c.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>'
+    +'<div class="company-footer"><div class="rating">&#9733; '+c.rating+'</div>'
+    +'<button class="btn-primary btn-sm" onclick="event.stopPropagation();showCompanyOpps(\''+c.name+'\')">View Jobs</button></div></div>').join('');
+}
+function showCompanyOpps(name){
+  document.getElementById('oppSearchInput').value=name;
+  oppTypeFilter='all';oppDomainFilter='all';
+  document.querySelectorAll('#opp-type-filters .filter-chip').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.querySelectorAll('#opp-domain-filters .filter-chip').forEach((b,i)=>b.classList.toggle('active',i===0));
+  showPage('opportunities',document.querySelectorAll('.nav-link')[1]);
+  filterOpps();
+}
+
+// ===================== CHAT =====================
+function renderChat(){
+  const el=document.getElementById('chatSidebarList');
+  if(!el)return;
+  el.innerHTML=CONVOS.map((c,i)=>'<div class="chat-item'+(i===activeChat?' active':'')+'" onclick="setActiveChat('+i+')">'
+    +'<div class="chat-av" style="background:'+c.lc+';color:'+c.lt+'">'+c.av+'</div>'
+    +'<div class="chat-item-info"><div class="chat-item-name">'+c.company+'<span class="chat-item-time">'+c.time+'</span></div>'
+    +'<div class="chat-item-preview">'+c.preview+'</div></div>'
+    +(c.unread?'<div class="chat-unread"></div>':'')+'</div>').join('');
+  updateChatMain();
+}
+function setActiveChat(i){
+  activeChat=i;CONVOS[i].unread=false;
+  document.querySelectorAll('.chat-item').forEach((el,idx)=>el.classList.toggle('active',idx===i));
+  updateChatMain();
+}
+function updateChatMain(){
+  const c=CONVOS[activeChat];
+  const av=document.getElementById('chatHeadAv');
+  const nm=document.getElementById('chatHeadName');
+  const rl=document.getElementById('chatHeadRole');
+  if(av){av.textContent=c.av;av.style.background=c.lc;av.style.color=c.lt;}
+  if(nm)nm.textContent=c.company+' Recruiting Team';
+  if(rl)rl.textContent=c.role;
+  renderMsgs();
+}
+function renderMsgs(){
+  const msgs=CONVOS[activeChat].msgs;
+  const el=document.getElementById('chatMsgs');
+  if(!el)return;
+  el.innerHTML=msgs.map(m=>'<div class="msg-wrap'+(m.from==='user'?' from-user':'')+'">'
+    +(m.from==='company'?'<div class="msg-sender">'+CONVOS[activeChat].company+'</div>':'')
+    +'<div class="msg-bubble msg-from-'+m.from+'">'+m.text+'</div>'
+    +'<div class="msg-time">'+m.time+'</div></div>').join('');
+  el.scrollTop=el.scrollHeight;
+}
+function sendMsg(){
+  const inp=document.getElementById('chatInput');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const now=new Date();
+  const time=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  CONVOS[activeChat].msgs.push({from:'user',text:txt,time});
+  inp.value='';renderMsgs();
+  setTimeout(()=>{
+    const r=["Thank you for your message! We will get back to you shortly.","Noted! Our team will respond within 24 hours.","Great, we will be in touch very soon.","Understood! Looking forward to speaking with you."];
+    CONVOS[activeChat].msgs.push({from:'company',text:r[Math.floor(Math.random()*r.length)],time:new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})});
+    renderMsgs();
+  },1200);
+}
+
+// ===================== NOTIFICATIONS =====================
+function renderNotifs(){
+  const el=document.getElementById('notif-container');
+  if(!el)return;
+  el.innerHTML=NOTIFS.map(n=>'<div class="notif-row'+(n.unread?' unread':'')+'">'
+    +'<div class="notif-icon" style="background:'+n.bg+'"><span>'+n.icon+'</span></div>'
+    +'<div class="notif-content"><div class="notif-title">'+n.title+'</div><div class="notif-sub">'+n.sub+'</div><div class="notif-time">'+n.time+'</div></div>'
+    +(n.unread?'<div class="chat-unread" style="margin-top:6px;flex-shrink:0"></div>':'')+'</div>').join('');
+}
+
+// ===================== MODAL =====================
+function openModal(id){
+  const o=OPPS.find(x=>x.id===id);
+  if(!o)return;
+  document.getElementById('modalRole').textContent=o.role;
+  document.getElementById('modalCompany').textContent=o.company+' \u00b7 '+o.loc+(o.remote?' \u00b7 Remote':'');
+  document.getElementById('modalBody').innerHTML=
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.2rem">'
+    +'<span class="badge '+(o.type==='internship'?'badge-internship':'badge-job')+'">'+(o.type==='internship'?'Internship':'Full-time')+'</span>'
+    +statusBadge(o.status)+(o.remote?'<span class="badge badge-remote">Remote</span>':'')+'</div>'
+    +'<p style="font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:1.5rem">'+o.desc+'</p>'
+    +'<div class="modal-section"><div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;font-weight:600">Required Skills</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap">'+o.skills.map(s=>'<span class="skill-chip">'+s+'</span>').join('')+'</div></div>'
+    +'<div class="modal-section" style="display:flex;align-items:center;justify-content:space-between;gap:12px">'
+    +'<div><div style="font-size:26px;font-weight:800;color:var(--teal);font-family:Space Grotesk,sans-serif">'+o.stipend+'</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-top:2px">'+o.duration+' &middot; '+o.loc+'</div></div>'
+    +(o.status==='open'?'<button class="btn-primary" onclick="applyFromModal('+o.id+')" style="font-size:15px;padding:13px 28px">Apply Now</button>':'<div>'+applyBtn(o)+'</div>')
+    +'</div>';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function applyFromModal(id){
+  const o=OPPS.find(x=>x.id===id);
+  if(o)o.status='applied';
+  closeModal();renderAll();
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+
+// ===================== STARS =====================
+function createStars(){
+  const c=document.getElementById('starsCanvas');
+  if(!c)return;
+  for(let i=0;i<100;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=Math.random()*2+0.5;
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;animation-delay:'+Math.random()*5+'s;animation-duration:'+(2+Math.random()*3)+'s';
+    c.appendChild(s);
+  }
+}
+
+// ===================== INIT =====================
+window.addEventListener('load',()=>{
+  createStars();
+  setTimeout(()=>{
+    const l=document.getElementById('loader');
+    if(l){l.style.opacity='0';l.style.transition='opacity 0.5s';setTimeout(()=>l.style.display='none',500);}
+  },1800);
+});
+</script>
+</body>
+</html>
